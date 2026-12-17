@@ -18,11 +18,14 @@
 // }
 package main
 
-import ("fmt"; "strings"; "fgo/list";)
+import ("fmt"; "strings"; "fgo/list"; "fgo/console";)
 
 func main() {
+	Console.WriteLine("Starting hello go");
+	Console.WriteLinef("number: %d",1);
+
 	var names list.List[string];
-	names.Add("apple");
+	names.Add(`ap\ple`);
 	names.Add("banana");
 
 	fmt.Println(names.Count());// 2
@@ -38,4 +41,6 @@ func main() {
 		fmt.Println(err);
 	}
 	fmt.Println(names.Get(0));
+
+	Console.WriteLine("Hello from Console!");
 }

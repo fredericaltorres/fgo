@@ -7,12 +7,13 @@ require (
 	fgo/SystemPath v0.0.0
 	fgo/list v0.0.0
 	fgo/trace v0.0.0
+	fgo/util v0.0.0
+	fgo/SystemIoFile v0.0.0
 )
 
 replace fgo/trace => ../trace
-
 replace fgo/list => ../list
-
 replace fgo/console => ../console
-
 replace fgo/SystemPath => ../SystemPath
+replace fgo/SystemIoFile => ../SystemIoFile
+replace fgo/util => ../util

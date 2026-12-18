@@ -3,6 +3,9 @@ package main
 import (
 	"fgo/trace"
 	"fgo/SystemPath"
+	"fgo/SystemIoFile"
+	"fgo/util"
+
 )
 
 func main() {
@@ -14,4 +17,7 @@ func main() {
 	var logFileParentDir = SystemPath.GetDirectoryName(logFileName)
 	trace.Log(logFileNameOnly)
 	trace.Log(logFileParentDir)
+
+	var exists = SystemIoFile.Exists(logFileName)
+	trace.Log(util.ToString(exists))
 }

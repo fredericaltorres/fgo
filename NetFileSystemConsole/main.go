@@ -4,6 +4,7 @@ import (
 	"fgo/trace"
 	"fgo/SystemPath"
 	"fgo/SystemIoFile"
+	"fgo/SystemIoDirectory"
 	"fgo/util"
 
 )
@@ -20,4 +21,7 @@ func main() {
 
 	var exists = SystemIoFile.Exists(logFileName)
 	trace.Log(util.ToString(exists))
+
+	var dirExists = SystemIoDirectory.Exists(`c:\TEMP`)
+	trace.Log(util.ToString(dirExists))
 }

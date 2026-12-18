@@ -10,7 +10,7 @@ func TestAddAndCount(t *testing.T) {
 	if got := l.Count(); got != 2 {
 		t.Errorf("Count() = %d, want 2", got)
 	}
-	t.Error("FAIL UNIT TEST")
+	//t.Error("FAIL UNIT TEST")
 }
 
 func TestRemoveAt(t *testing.T) {

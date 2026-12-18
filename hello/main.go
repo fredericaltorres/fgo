@@ -18,9 +18,10 @@
 // }
 package main
 
-import ("fmt"; "strings"; "fgo/list"; "fgo/console";)
+import ("fmt"; "strings"; "fgo/list"; "fgo/console"; "fgo/trace";)
 
 func main() {
+	trace.Log("Starting hello go");
 	Console.WriteLine("Starting hello go");
 	Console.WriteLinef("number: %d",1);
 

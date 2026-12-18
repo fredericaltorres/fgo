@@ -43,3 +43,6 @@ func (l *List[T]) Filter(keep func(T) bool) *List[T] {
 	}
 	return result
 }
+
+
+

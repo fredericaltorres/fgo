@@ -37,10 +37,11 @@ namespace jsonParserNetCore
             {
                 // No console attached: keep the default encoding.
             }
-            int exitCode = Run(args);
+            int exitCode  = Run(args);
             int exitCode2 = Run(args);
             int exitCode3 = Run(args);
             int exitCode4 = Run(args);
+            int exitCode5 = Run(args);
             Console.WriteLine("Duration: " + FormatDuration(stopwatch.Elapsed));
             return exitCode;
         }

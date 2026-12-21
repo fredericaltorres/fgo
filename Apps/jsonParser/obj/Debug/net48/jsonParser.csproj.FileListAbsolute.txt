@@ -1,0 +1,11 @@
+C:\dvt\fgo\Apps\jsonParser\bin\Debug\net48\jsonParser.exe.config
+C:\dvt\fgo\Apps\jsonParser\bin\Debug\net48\jsonParser.exe
+C:\dvt\fgo\Apps\jsonParser\bin\Debug\net48\jsonParser.pdb
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.csproj.AssemblyReference.cache
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.GeneratedMSBuildEditorConfig.editorconfig
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.AssemblyInfoInputs.cache
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.AssemblyInfo.cs
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.csproj.CoreCompileInputs.cache
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.sourcelink.json
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.exe
+C:\dvt\fgo\Apps\jsonParser\obj\Debug\net48\jsonParser.pdb

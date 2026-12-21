@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "jsonParser": {
+      "commandName": "Project",
+      "commandLineArgs": "c:\\a\\large-file.json"
+    }
+  }
+}

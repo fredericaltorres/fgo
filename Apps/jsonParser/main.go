@@ -26,6 +26,9 @@ import (
 func main() {
 	start := time.Now()
 	exitCode := run()
+	exitCode = run()
+	exitCode = run()
+	exitCode = run()
 	fmt.Printf("Duration: %v\n", time.Since(start))
 	os.Exit(exitCode)
 }

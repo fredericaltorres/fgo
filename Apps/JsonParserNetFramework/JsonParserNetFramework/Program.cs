@@ -1,4 +1,4 @@
-// jsonParser validates the syntax of a JSON file without using a JSON library.
+﻿// jsonParser validates the syntax of a JSON file without using a JSON library.
 //
 // The work is split in three layers:
 //
@@ -17,7 +17,7 @@ using System.IO;
 using System.Text;
 using System.Threading;
 
-namespace JsonParser
+namespace JsonParserNetFramework
 {
     internal static class Program
     {
@@ -38,6 +38,9 @@ namespace JsonParser
                 // No console attached: keep the default encoding.
             }
             int exitCode = Run(args);
+            int exitCode2 = Run(args);
+            int exitCode3 = Run(args);
+            int exitCode4 = Run(args);
             Console.WriteLine("Duration: " + FormatDuration(stopwatch.Elapsed));
             return exitCode;
         }

@@ -19,7 +19,6 @@ import (
 	"strings"
 	"time"
 	"unicode/utf8"
-
 	"fgo/trace"
 )
 

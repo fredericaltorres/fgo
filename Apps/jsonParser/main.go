@@ -250,32 +250,32 @@ func describe(r rune) string {
 }
 
 // skipWhitespace skips the four whitespace characters JSON allows.
-func (l *lexer) skipWhitespace() *SyntaxError {
+func (this *lexer) skipWhitespace() *SyntaxError {
 	for {
-		r, err := l.sc.peek()
+		r, err := this.sc.peek()
 		if err != nil {
 			return err
 		}
 		if r != ' ' && r != '\t' && r != '\n' && r != '\r' {
 			return nil
 		}
-		l.sc.advance()
+		this.sc.advance()
 	}
 }
 
 // next returns the next token from the input.
-func (l *lexer) next() (Token, *SyntaxError) {
-	if err := l.skipWhitespace(); err != nil {
+func (this *lexer) next() (Token, *SyntaxError) {
+	if err := this.skipWhitespace(); err != nil {
 		return Token{}, err
 	}
-	start := l.sc.pos
-	r, err := l.sc.peek()
+	start := this.sc.pos
+	r, err := this.sc.peek()
 	if err != nil {
 		return Token{}, err
 	}
 
 	single := func(kind TokenKind) (Token, *SyntaxError) {
-		l.sc.advance()
+		this.sc.advance()
 		return Token{Kind: kind, Text: string(r), Pos: start}, nil
 	}
 
@@ -295,23 +295,23 @@ func (l *lexer) next() (Token, *SyntaxError) {
 	case r == ',':
 		return single(TokComma)
 	case r == '"':
-		return l.lexString()
+		return this.lexString()
 	case r == '-' || isDigit(r):
-		return l.lexNumber()
+		return this.lexNumber()
 	case isLetter(r):
-		return l.lexLiteral()
+		return this.lexLiteral()
 	}
 	return Token{}, errorAt(start, "unexpected character %s", describe(r))
 }
 
 // lexString reads a string token: "..." with JSON escape sequences.
-func (l *lexer) lexString() (Token, *SyntaxError) {
-	start := l.sc.pos
-	l.sc.advance() // opening quote
+func (this *lexer) lexString() (Token, *SyntaxError) {
+	start := this.sc.pos
+	this.sc.advance() // opening quote
 
 	for {
-		pos := l.sc.pos
-		r, err := l.sc.peek()
+		pos := this.sc.pos
+		r, err := this.sc.peek()
 		if err != nil {
 			return Token{}, err
 		}
@@ -319,46 +319,46 @@ func (l *lexer) lexString() (Token, *SyntaxError) {
 		case r == eof:
 			return Token{}, errorAt(start, "unterminated string")
 		case r == '"':
-			l.sc.advance()
-			text := string(l.sc.data[start.Offset:l.sc.pos.Offset])
+			this.sc.advance()
+			text := string(this.sc.data[start.Offset:this.sc.pos.Offset])
 			return Token{Kind: TokString, Text: text, Pos: start}, nil
 		case r < 0x20:
 			return Token{}, errorAt(pos, "invalid %s in string (must be escaped)", describe(r))
 		case r == '\\':
-			l.sc.advance()
-			if err := l.lexEscape(pos); err != nil {
+			this.sc.advance()
+			if err := this.lexEscape(pos); err != nil {
 				return Token{}, err
 			}
 		default:
-			l.sc.advance()
+			this.sc.advance()
 		}
 	}
 }
 
 // lexEscape reads the part of an escape sequence after the backslash.
 // escPos is the position of the backslash.
-func (l *lexer) lexEscape(escPos Position) *SyntaxError {
-	pos := l.sc.pos
-	r, err := l.sc.peek()
+func (this *lexer) lexEscape(escPos Position) *SyntaxError {
+	pos := this.sc.pos
+	r, err := this.sc.peek()
 	if err != nil {
 		return err
 	}
 	switch r {
 	case '"', '\\', '/', 'b', 'f', 'n', 'r', 't':
-		l.sc.advance()
+		this.sc.advance()
 		return nil
 	case 'u':
-		l.sc.advance()
+		this.sc.advance()
 		for i := 0; i < 4; i++ {
-			hexPos := l.sc.pos
-			h, err := l.sc.peek()
+			hexPos := this.sc.pos
+			h, err := this.sc.peek()
 			if err != nil {
 				return err
 			}
 			if !isHexDigit(h) {
 				return errorAt(hexPos, "invalid \\u escape: expected hex digit, found %s", describe(h))
 			}
-			l.sc.advance()
+			this.sc.advance()
 		}
 		return nil
 	case eof:
@@ -367,14 +367,15 @@ func (l *lexer) lexEscape(escPos Position) *SyntaxError {
 	return errorAt(pos, "invalid escape sequence '\\%c'", r)
 }
 
+
 // lexNumber reads a number: -? (0 | [1-9][0-9]*) (. [0-9]+)? ([eE] [+-]? [0-9]+)?
-func (l *lexer) lexNumber() (Token, *SyntaxError) {
-	start := l.sc.pos
+func (this *lexer) lexNumber() (Token, *SyntaxError) {
+	start := this.sc.pos
 
 	// expectDigits consumes one or more digits, or fails with what.
 	expectDigits := func(what string) *SyntaxError {
-		pos := l.sc.pos
-		r, err := l.sc.peek()
+		pos := this.sc.pos
+		r, err := this.sc.peek()
 		if err != nil {
 			return err
 		}
@@ -382,25 +383,25 @@ func (l *lexer) lexNumber() (Token, *SyntaxError) {
 			return errorAt(pos, "invalid number: expected digit %s, found %s", what, describe(r))
 		}
 		for isDigit(r) {
-			l.sc.advance()
-			if r, err = l.sc.peek(); err != nil {
+			this.sc.advance()
+			if r, err = this.sc.peek(); err != nil {
 				return err
 			}
 		}
 		return nil
 	}
 
-	r, _ := l.sc.peek()
+	r, _ := this.sc.peek()
 	if r == '-' {
-		l.sc.advance()
-		r, _ = l.sc.peek()
+		this.sc.advance()
+		r, _ = this.sc.peek()
 	}
 
 	// Integer part.
 	if r == '0' {
-		l.sc.advance()
-		pos := l.sc.pos
-		if r, _ = l.sc.peek(); isDigit(r) {
+		this.sc.advance()
+		pos := this.sc.pos
+		if r, _ = this.sc.peek(); isDigit(r) {
 			return Token{}, errorAt(pos, "invalid number: leading zeros are not allowed")
 		}
 	} else if err := expectDigits("after '-'"); err != nil {
@@ -408,42 +409,42 @@ func (l *lexer) lexNumber() (Token, *SyntaxError) {
 	}
 
 	// Fraction.
-	if r, _ = l.sc.peek(); r == '.' {
-		l.sc.advance()
+	if r, _ = this.sc.peek(); r == '.' {
+		this.sc.advance()
 		if err := expectDigits("after decimal point"); err != nil {
 			return Token{}, err
 		}
 	}
 
 	// Exponent.
-	if r, _ = l.sc.peek(); r == 'e' || r == 'E' {
-		l.sc.advance()
-		if r, _ = l.sc.peek(); r == '+' || r == '-' {
-			l.sc.advance()
+	if r, _ = this.sc.peek(); r == 'e' || r == 'E' {
+		this.sc.advance()
+		if r, _ = this.sc.peek(); r == '+' || r == '-' {
+			this.sc.advance()
 		}
 		if err := expectDigits("in exponent"); err != nil {
 			return Token{}, err
 		}
 	}
 
-	text := string(l.sc.data[start.Offset:l.sc.pos.Offset])
+	text := string(this.sc.data[start.Offset:this.sc.pos.Offset])
 	return Token{Kind: TokNumber, Text: text, Pos: start}, nil
 }
 
 // lexLiteral reads a bare word and checks it is true, false or null.
-func (l *lexer) lexLiteral() (Token, *SyntaxError) {
-	start := l.sc.pos
+func (this *lexer) lexLiteral() (Token, *SyntaxError) {
+	start := this.sc.pos
 	for {
-		r, err := l.sc.peek()
+		r, err := this.sc.peek()
 		if err != nil {
 			return Token{}, err
 		}
 		if !isLetter(r) && !isDigit(r) && r != '_' {
 			break
 		}
-		l.sc.advance()
+		this.sc.advance()
 	}
-	word := string(l.sc.data[start.Offset:l.sc.pos.Offset])
+	word := string(this.sc.data[start.Offset:this.sc.pos.Offset])
 	switch word {
 	case "true":
 		return Token{Kind: TokTrue, Text: word, Pos: start}, nil

@@ -36,6 +36,8 @@ func main() {
 		trace.Log(fmt.Sprintf("%s = %v", name, value));
 	}
 
+	trace.TraceDictionary(DS.ToDictionary(person), "person > ToDictionary > TraceDictionary");
+
 	var m = make(map[string]Vertex);
 	m["Bell Labs"] = Vertex{ 40.68433, -74.39967 };
 	fmt.Println(m["Bell Labs"]);

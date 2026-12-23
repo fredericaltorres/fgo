@@ -1,0 +1,3 @@
+go test -v ./list
+:: go test -v ./list -run TestFilter
+:: go test ./...

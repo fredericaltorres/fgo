@@ -36,6 +36,19 @@ func main() {
 		trace.Log(fmt.Sprintf("%s = %v", name, value));
 	}
 
+	var m = make(map[string]Vertex);
+	m["Bell Labs"] = Vertex{ 40.68433, -74.39967 };
+	fmt.Println(m["Bell Labs"]);
+
+	var mi = make(map[int]Vertex);
+	mi[1] = Vertex{ 40.68433, -74.39967 };
+	mi[1] = m["Bell Labs"];
+	fmt.Println(mi[1]);
+
+	var toto = struct { FirstName string; LastName string } { FirstName: "John", LastName: "Smith" };
+	//trace.TraceDictionary(DS.ToDictionary(toto));
+	trace.TraceObject(toto, "tutu");
+	trace.TraceObject(toto);
 }
 
 

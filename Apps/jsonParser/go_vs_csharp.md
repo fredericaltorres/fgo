@@ -1,4 +1,6 @@
 
+# Quick Go vs C# performance evaluation
+
 dir "C:\a\large-file.json"
 38 Mb
 
